@@ -1,15 +1,26 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import Ring360Viewer from "@/components/Ring360Viewer";
-import VirtualTryOnModal from "@/components/VirtualTryOnModal";
 import { MetalType, DiamondShape } from "@/components/Ring360CanvasRenderer";
+
+const VirtualTryOnModal = dynamic(
+  () => import("@/components/VirtualTryOnModal"),
+  { ssr: false }
+);
 
 export default function Home() {
   const [selectedMetal, setSelectedMetal] = useState<MetalType>("yellow-gold");
   const [selectedShape, setSelectedShape] = useState<DiamondShape>("pear");
   const [selectedCarat, setSelectedCarat] = useState<number>(2.0);
   const [isVirtualTryOnOpen, setIsVirtualTryOnOpen] = useState<boolean>(false);
+  const [hasOpenedTryOn, setHasOpenedTryOn] = useState<boolean>(false);
+
+  const openVirtualTryOn = () => {
+    setHasOpenedTryOn(true);
+    setIsVirtualTryOnOpen(true);
+  };
 
   return (
     <div className="h-[100dvh] max-h-[100dvh] w-full overflow-hidden bg-[#fcfbf9] text-stone-900 flex flex-col">
@@ -25,7 +36,7 @@ export default function Home() {
         </div>
 
         <button
-          onClick={() => setIsVirtualTryOnOpen(true)}
+          onClick={openVirtualTryOn}
           className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-md text-xs font-bold tracking-tight active:scale-95 transition cursor-pointer"
         >
           <span className="text-sm">🖐️</span>
@@ -39,24 +50,26 @@ export default function Home() {
           initialMetal={selectedMetal}
           initialShape={selectedShape}
           referenceImageUrl="/ring-reference.jpg"
-          onOpenVirtualTryOn={() => setIsVirtualTryOnOpen(true)}
+          onOpenVirtualTryOn={openVirtualTryOn}
         />
       </main>
 
-      {/* Virtual Try-On Modal */}
-      <VirtualTryOnModal
-        isOpen={isVirtualTryOnOpen}
-        onClose={() => setIsVirtualTryOnOpen(false)}
-        initialMetal={selectedMetal}
-        initialShape={selectedShape}
-        initialCarat={selectedCarat}
-        onAddToCart={(config) => {
-          setSelectedMetal(config.metal);
-          setSelectedShape(config.shape);
-          setSelectedCarat(config.carat);
-          setIsVirtualTryOnOpen(false);
-        }}
-      />
+      {/* Virtual Try-On Modal (lazy-loaded on first open) */}
+      {hasOpenedTryOn && (
+        <VirtualTryOnModal
+          isOpen={isVirtualTryOnOpen}
+          onClose={() => setIsVirtualTryOnOpen(false)}
+          initialMetal={selectedMetal}
+          initialShape={selectedShape}
+          initialCarat={selectedCarat}
+          onAddToCart={(config) => {
+            setSelectedMetal(config.metal);
+            setSelectedShape(config.shape);
+            setSelectedCarat(config.carat);
+            setIsVirtualTryOnOpen(false);
+          }}
+        />
+      )}
     </div>
   );
 }
