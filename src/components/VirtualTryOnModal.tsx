@@ -736,7 +736,7 @@ export default function VirtualTryOnModal({
                       {METAL_OPTIONS.find((m) => m.id === metal)?.label}
                     </p>
                   </div>
-                  <button
+                  {/* <button
                     onClick={() => {
                       if (onAddToCart) onAddToCart({ metal, shape, carat });
                       onClose();
@@ -745,7 +745,7 @@ export default function VirtualTryOnModal({
                     className="px-5 py-1.5 md:py-2 rounded-full text-white text-xs font-semibold tracking-wide shadow-xs active:scale-95 transition cursor-pointer hover:opacity-90 shrink-0"
                   >
                     Shop
-                  </button>
+                  </button> */}
                 </div>
 
                 {/* Row 2: Carat Slider (1/2 Ct. to 3 Ct.) */}
@@ -880,7 +880,7 @@ export default function VirtualTryOnModal({
               </div>
 
               {/* Row 4: Full-Width Save & Share Button */}
-              <div className="flex flex-col gap-2 md:pt-4">
+              {/* <div className="flex flex-col gap-2 md:pt-4">
                 <button
                   onClick={handleSaveAndShare}
                   disabled={isSaving}
@@ -892,7 +892,7 @@ export default function VirtualTryOnModal({
                 <p className="hidden md:block text-[11px] text-center text-stone-400">
                   Use Flip Hand above to mirror left or right hand
                 </p>
-              </div>
+              </div> */}
 
             </div>
 
